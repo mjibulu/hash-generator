@@ -52,9 +52,11 @@ export function App() {
           <summary>How to use this tool</summary>
           <div className="information-content">
             <ol>
-            <li>{"Choose an algorithm and enter text or select a supported local file."}</li>
-            <li>{"Select the required line-ending and output format options."}</li>
-            <li>{"Copy or download the digest, or compare it with a known checksum."}</li>
+            <li>{"Choose Text or File as the input source."}</li>
+            <li>{"Select SHA-1, SHA-256, SHA-384, or SHA-512 and choose hexadecimal or Base64 output."}</li>
+            <li>{"For text, choose how line endings should be handled and type or paste the content; the digest updates automatically."}</li>
+            <li>{"For a file, select or drop a file up to 250 MB and start the file hash."}</li>
+            <li>{"Copy or download the result, or paste a known checksum to verify whether it matches."}</li>
             </ol>
           </div>
         </details>
