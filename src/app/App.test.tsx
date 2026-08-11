@@ -10,7 +10,7 @@ describe("Browser Hash Generator", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.type(screen.getByRole("textbox", { name: "Text to hash" }), "abc");
+    await user.type(screen.getByRole("textbox", { name: "Text" }), "abc");
 
     const output = screen.getByRole("textbox", {
       name: "SHA-256 hash (hex)",
@@ -19,14 +19,14 @@ describe("Browser Hash Generator", () => {
 
     await user.type(
       screen.getByRole("textbox", {
-        name: "Compare with a known checksum",
+        name: "Verify checksum",
       }),
       SHA256_ABC,
     );
-    expect(screen.getByText("The checksums match.")).toBeInTheDocument();
+    expect(screen.getByText("Match")).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole("checkbox", { name: "Uppercase hexadecimal" }),
+      screen.getByRole("checkbox", { name: "Uppercase HEX" }),
     );
     expect(output).toHaveValue(SHA256_ABC.toUpperCase());
   });
@@ -36,11 +36,11 @@ describe("Browser Hash Generator", () => {
     render(<App />);
 
     await user.selectOptions(
-      screen.getByRole("combobox", { name: "Hash algorithm" }),
+      screen.getByRole("combobox", { name: "Algorithm" }),
       "SHA-1",
     );
     await user.selectOptions(
-      screen.getByRole("combobox", { name: "Output encoding" }),
+      screen.getByRole("combobox", { name: "Encoding" }),
       "base64",
     );
     await user.selectOptions(
@@ -48,7 +48,7 @@ describe("Browser Hash Generator", () => {
       "crlf",
     );
     await user.type(
-      screen.getByRole("textbox", { name: "Text to hash" }),
+      screen.getByRole("textbox", { name: "Text" }),
       "first{enter}second",
     );
 
@@ -58,8 +58,10 @@ describe("Browser Hash Generator", () => {
       ).not.toHaveValue(""),
     );
     expect(
-      screen.getByRole("checkbox", { name: "Uppercase hexadecimal" }),
+      screen.getByRole("checkbox", { name: "Uppercase HEX" }),
     ).toBeDisabled();
-    expect(screen.getByText("CRLF line endings")).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Line endings" })).toHaveValue(
+      "crlf",
+    );
   });
 });

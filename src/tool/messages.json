@@ -1,0 +1,81 @@
+{
+  "tools": {
+    "privacy": {
+      "hash-generator": {
+        "tool": {
+          "errors": {
+            "unavailable": "Hashing unavailable.",
+            "fileTooLarge": "Choose a file up to 250 MB.",
+            "fileFailed": "Could not hash this file."
+          },
+          "units": {
+            "bytes": "{value} B",
+            "kilobytes": "{value} KB",
+            "megabytes": "{value} MB"
+          },
+          "download": {
+            "textFilename": "text",
+            "textSubject": "text"
+          },
+          "source": {
+            "eyebrow": "",
+            "heading": "Source",
+            "tabsAria": "Hash input type",
+            "text": "Text",
+            "file": "File",
+            "textLabel": "Text",
+            "placeholder": "Enter text…",
+            "detailsAria": "Text details",
+            "characters": "{count} characters",
+            "utf8Bytes": "{count} bytes",
+            "originalEndings": "Original",
+            "lfEndings": "LF",
+            "crlfEndings": "CRLF",
+            "fileAria": "File to hash",
+            "differentFile": "Change file",
+            "chooseFile": "Choose file",
+            "fileHint": "Up to 250 MB",
+            "modified": "{size} · {date}"
+          },
+          "settings": {
+            "eyebrow": "",
+            "heading": "Hash",
+            "algorithm": "Algorithm",
+            "encoding": "Encoding",
+            "hexadecimal": "Hexadecimal",
+            "base64": "Base64",
+            "lineEndings": "Line endings",
+            "preserve": "Preserve",
+            "normalizeLf": "LF",
+            "normalizeCrlf": "CRLF",
+            "uppercase": "Uppercase HEX",
+            "hashingFile": "Hashing…",
+            "generateFile": "Generate hash",
+            "updating": "Updating…",
+            "updated": "Updated",
+            "typeHint": ""
+          },
+          "result": {
+            "eyebrow": "",
+            "heading": "{algorithm} {encoding}",
+            "hexadecimal": "hexadecimal",
+            "base64": "Base64",
+            "label": "{algorithm} hash ({encoding})",
+            "hex": "hex",
+            "copy": "Copy",
+            "download": "Download",
+            "clear": "Clear"
+          },
+          "verify": {
+            "label": "Verify checksum",
+            "placeholder": "Paste expected checksum",
+            "match": "Match",
+            "mismatch": "Does not match",
+            "invalid": "Enter a complete {encoding} checksum."
+          },
+          "guidance": ""
+        }
+      }
+    }
+  }
+}
