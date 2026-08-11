@@ -23,8 +23,8 @@
 .security-heading h2,
 .security-format-note h2 {
   margin: 0 0 .25rem;
-  font-size: 1.1rem;
-  font-weight: 650;
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
 }
 
 .security-heading p,
@@ -64,7 +64,7 @@
   gap: .35rem;
   color: var(--color-text-muted);
   font-size: .78rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
 }
 
 .security-field input,
@@ -78,7 +78,7 @@
   color: var(--color-text);
   background: var(--color-surface);
   font: inherit;
-  font-weight: 450;
+  font-weight: var(--font-weight-regular);
 }
 
 .security-field textarea {
@@ -90,7 +90,7 @@
   justify-self: end;
   color: var(--color-text-muted);
   font-size: .7rem;
-  font-weight: 450;
+  font-weight: var(--font-weight-regular);
 }
 
 .security-field small.positive {
@@ -113,7 +113,7 @@
   margin: .75rem 0 0;
   padding: .7rem .8rem;
   color: var(--color-danger);
-  border-left: 3px solid var(--color-danger);
+  border-inline-start: 3px solid var(--color-danger);
   border-radius: 0 8px 8px 0;
   background: color-mix(in srgb, var(--color-danger) 7%, var(--color-bg));
   font-size: .82rem;
@@ -163,7 +163,8 @@
 .security-dropzone strong {
   color: var(--color-text);
   font-size: .9rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
 }
 
 .security-dropzone span {
@@ -196,7 +197,7 @@
 
 .security-check-card strong {
   font-size: .8rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .security-check-card small {
@@ -220,6 +221,10 @@
 .hash-source-panel {
   display: grid;
   gap: 1rem;
+}
+
+.hash-source-panel > [role="tabpanel"] {
+  min-width: 0;
 }
 
 .hash-source-panel .security-heading,
@@ -324,7 +329,7 @@
 .hash-verifier > label {
   color: var(--color-text);
   font-size: .84rem;
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .hash-verifier textarea {
@@ -392,7 +397,7 @@
   color: var(--color-text);
   background: var(--color-bg);
   box-shadow: var(--shadow-sm);
-  font-weight: 650;
+  font-weight: var(--font-weight-medium);
 }
 
 .encryptor-panel .security-heading {

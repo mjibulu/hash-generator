@@ -13,17 +13,17 @@ test("text hashing and checksum comparison stay local", async ({
   page.on("request", (request) => networkGuard.inspect(request.url()));
 
   await page.goto("/");
-  await page.getByRole("textbox", { name: "Text to hash" }).fill("abc");
+  await page.getByRole("textbox", { name: "Text" }).fill("abc");
   const output = page.getByRole("textbox", { name: "SHA-256 hash (hex)" });
   await expect(output).toHaveValue(SHA256_ABC);
 
   await page
-    .getByRole("textbox", { name: "Compare with a known checksum" })
+    .getByRole("textbox", { name: "Verify checksum" })
     .fill(SHA256_ABC);
-  await expect(page.getByText("The checksums match.")).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("Match");
 
   await page
-    .getByRole("checkbox", { name: "Uppercase hexadecimal" })
+    .getByRole("checkbox", { name: "Uppercase HEX" })
     .check();
   await expect(output).toHaveValue(SHA256_ABC.toUpperCase());
 
